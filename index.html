@@ -1,0 +1,146 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="canonical" href="https://centari2013.github.io/plainkit-tools/"><title>Plainkit — Free online image tools</title><meta name=description content="Resize, compress and convert images privately on your device. No account or upload required.">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#fafaff;color:#1e2037;font:16px/1.5 system-ui;--card:white;--mut:#60657e;--line:#dedfee;--ink:#5447d8}body.dark{background:#161625;color:#f6f5ff;--card:#232337;--mut:#bdbed4;--line:#41415c;--ink:#b5afff}
+header,main{width:min(1040px,92%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:24px 0}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input,select,.btn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px;max-width:100%}button:hover,a:hover,.over{border-color:var(--ink);color:var(--ink)}header a{font-size:23px;letter-spacing:-1px;font-weight:750}header b{background:#6255ed;color:white;padding:4px 10px;border-radius:11px;margin-right:8px}
+section{text-align:center;margin:42px auto;max-width:740px}h1{font-size:clamp(34px,5vw,58px);line-height:1.09;letter-spacing:-.055em;margin:16px auto}p,small,footer{color:var(--mut)}small{font-size:14px}strong{font-size:12px;letter-spacing:2px;color:var(--ink)}#search{width:min(100%,520px);padding:16px 20px;box-shadow:0 6px 22px #33336609}#drop{margin:20px auto;padding:25px 12px;border:2px dashed #aaa5f0;border-radius:20px;background:#8880ee0d}#drop.over{background:#8880ee30}.btn{display:inline-block;background:#584ae1;color:white!important;font-weight:600;padding:12px 23px;border:0}.btn:hover{background:#4337bd}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px}article a,#work{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}article a:hover{box-shadow:0 5px 16px #53549b12}i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#eae7ff;color:#5547c8;font:24px system-ui;margin-right:12px}article:nth-child(3n+2) i{background:#dbf5ed;color:#17695c}article:nth-child(3n) i{background:#ffe6db;color:#a74826}article small{display:block;margin-top:12px}h2{font-size:21px;letter-spacing:-.6px}footer{text-align:center;padding:48px 0}img{max-width:100%;max-height:240px;background:repeating-conic-gradient(#ddd 0 25%,white 0 50%) 0/18px 18px;border-radius:10px}#controls{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0}label{display:grid;text-align:left;gap:4px}label input{width:140px}#info,#status{overflow-wrap:anywhere}[hidden]{display:none!important}
+
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+button:disabled{opacity:.65;cursor:wait}
+#info{margin:10px auto}#remove{padding:6px 12px;font-size:14px}
+#work{scroll-margin:15px}#preview{object-fit:contain}
+#help{margin:26px auto;text-align:left;max-width:740px}
+summary{cursor:pointer;font-weight:600}#help p{line-height:1.65}
+@media(max-width:540px){section{margin:16px auto}header{padding:14px 0}#drop,#work{padding:16px 10px}#preview{max-height:175px}#controls{margin:10px 0}article a{padding:16px}input,select{min-height:44px}}
+</style>
+<header><a href="./index.html"><b>◩</b>Plainkit</a><button id=theme aria-label="Toggle dark mode">◐ Theme</button></header>
+<main><noscript>Enable JavaScript to edit images on this device.</noscript><section><strong>FREE IMAGE TOOLS</strong>
+<h1>What do you need to do?</h1>
+<p id=lead>Quick edits, right in your browser. Your files stay on your device.</p>
+<input id=search type=search aria-label="Find a tool" placeholder="Search tools or try “my file is too big”">
+<div id=drop><input hidden id=file type=file accept="image/png,image/jpeg,image/webp,image/avif,image/bmp"><button class=btn id=pick>＋ Choose image</button><p id=info role=status>or drop an image here to get started</p><small>JPG · PNG · WebP · AVIF · BMP<br>One still image · Up to 25 MB and 24 megapixels</small><div><button hidden id=remove>Remove image</button></div></div>
+<div id=work hidden><img id=preview alt="Image preview"><div id=controls></div><button id=run class=btn>Apply changes</button><p id=status role=status></p><a hidden class=btn id=save>Download</a></div>
+<div style="margin:22px auto 0;padding:16px;background:#9484fa14;border-radius:16px"><b>Editing a whole folder?</b><br><small>Resize and rename up to 50 photos offline. Save one ZIP.</small><br><a style="display:inline-block;color:var(--ink);font-weight:650;padding:9px" href="https://payhip.com/b/NVr0p" target="_blank" rel="noopener noreferrer">Plainkit Batch · $7 once on Payhip ↗</a></div></section><details id=help><summary>How it works</summary><p id=tip></p><p>Files stay in this tab. Each edit starts from the original. Download the result to keep it. Exports may remove metadata, change color profiles or flatten animation. Output is limited to 16 megapixels and 8,192 pixels per side.</p></details><div class=row><h2 id=heading>All tools</h2><small id=count></small></div><div id=grid><article><a href="./compress-image.html">Compress image</a></article><article><a href="./resize-image.html">Resize image</a></article><article><a href="./convert-to-jpg.html">Convert to JPG</a></article><article><a href="./convert-to-png.html">Convert to PNG</a></article><article><a href="./convert-to-webp.html">Convert to WebP</a></article><article><a href="./square-image.html">Make square</a></article><article><a href="./rotate-image.html">Rotate image</a></article><article><a href="./flip-image.html">Flip image</a></article><article><a href="./print-size.html">Check print size</a></article></div><footer>Plainkit · No uploads, accounts or watermarks</footer></main>
+<script>
+const tools=[
+['compress-image','Compress image','Reduce file size with adjustable JPEG quality.','⇲','too big large smaller shrink mb kb reduce'],
+['resize-image','Resize image','Set the width in pixels and keep proportions.','⤢','dimensions scale pixels width height'],
+['convert-to-jpg','Convert to JPG','Turn PNG, WebP or AVIF into a white-backed JPG.','◩','jpeg transparent white background'],
+['convert-to-png','Convert to PNG','Save a lossless copy with transparency preserved.','◇','webp jpg transparent'],
+['convert-to-webp','Convert to WebP','Make lightweight images for websites.','◎','png jpg web'],
+['square-image','Make square','Add padding without cropping your photo.','□','instagram fit social square no crop'],
+['rotate-image','Rotate image','Correct sideways or upside-down photos.','↻','turn orientation'],
+['flip-image','Flip image','Mirror a photo horizontally or vertically.','⇆','reverse selfie'],
+['print-size','Check print size','See how large a photo prints at your chosen PPI.','⊞','dpi resolution inches cm 300']
+]
+const $=s=>document.querySelector(s), el=id=>$('#'+id),file=el('file'),work=el('work'),save=el('save'),preview=el('preview'),search=el('search'),statusText=el('status'),drop=el('drop')
+const tips=[
+'Try 75% quality first. JPEG replaces transparency with white. If the result is larger, lower the quality or resize the original.',
+'Enter the desired width. Height adjusts automatically. Increasing the width cannot recover missing detail. The result is a PNG.',
+'Transparent areas become white. Use PNG instead for logos that need clear edges.',
+'PNG preserves transparency. Converting a JPEG to PNG cannot restore detail already lost.',
+'Choose a quality level and compare the preview. If your browser cannot encode WebP, use Chrome or choose PNG.',
+'Choose a background. Padding extends the short side without trimming the photo. Transparent padding is saved as PNG.',
+'Choose a clockwise angle. A quarter turn swaps the width and height. The result is a PNG.',
+'Horizontal swaps left and right. Vertical swaps top and bottom. The result is a PNG.',
+'Enter your printer’s requested pixels per inch. Each dimension in pixels divided by that value gives the size in inches. This does not modify the file.'
+]
+const webpSupported=(()=>{
+ try{
+  const probe=document.createElement('canvas')
+  probe.width=probe.height=1
+  return probe.toDataURL('image/webp').startsWith('data:image/webp')
+ }catch{return false}
+})()
+if(!webpSupported)tools[4][2]='WebP export requires a compatible browser. Open this tool in Chrome or choose PNG.'
+let originalSize=0
+let idx=-1,img,src,out,name,version=0
+try{document.body.classList.toggle('dark',localStorage.dark==='true')}catch{}
+el('theme').onclick=()=>{let d=document.body.classList.toggle('dark');try{localStorage.dark=d}catch{}}
+function grid(){
+let q=search.value.toLowerCase().match(/[a-z0-9]+/g)?.filter(w=>!['my','file','is','a','to','i','the','an','how','do','make','image','photo'].includes(w))||[]
+let list=tools.map((t,i)=>({t,i})).filter(({t,i})=>i!==idx&&q.every(w=>t.join(' ').toLowerCase().includes(w)))
+el('grid').innerHTML=list.map(({t,i})=>`<article><a href="./${t[0]}.html" data-i="${i}"><i aria-hidden=true>${t[3]}</i><b>${t[1]}</b><small>${t[2]}</small></a></article>`).join('')||'No match. Try “resize” or “compress”.'
+el('count').textContent=list.length+(list.length===1?' tool':' tools')
+}
+search.oninput=grid
+el('grid').onclick=e=>{let a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();history.pushState({},'',location.protocol==='file:'?'#'+tools[a.dataset.i][0]:a.href);route();scrollTo(0,0)}
+onpopstate=route
+function clearResult(){version++;el('run').disabled=false;save.hidden=true;statusText.textContent='';if(out)URL.revokeObjectURL(out);if(src)preview.src=src;else preview.removeAttribute('src')}
+function route(){
+idx=tools.findIndex(t=>t[0]===(location.hash.slice(1)||location.pathname.split('/').pop().replace('.html','')))
+let t=tools[idx];el('tip').textContent=t?tips[idx]:'Select an image, choose a tool and preview the result before downloading.'
+el('remove').hidden=!img
+$('meta[name=description]').content=t?t[2]+' Free, private and entirely in your browser.':'Resize, compress and convert images privately on your device.'
+search.hidden=!!t;search.value='';$('h1').textContent=t?t[1]:'What do you need to do?';document.title=$('h1').textContent+(t?' online free | Plainkit':' | Plainkit — Free image tools');el('lead').textContent=t?t[2]:'Quick edits, right in your browser. Your files stay on your device.'
+el('heading').textContent=t?'Other tools':img?'Choose a tool':'All tools';grid();clearResult();work.hidden=!t||!img||(idx===4&&!webpSupported);drop.hidden=idx===4&&!webpSupported;if(work.hidden)return
+let num=(label,v,max)=>`<label>${label}<input id=value type=number min=1 max=${max} value=${v}></label>`
+let options=arr=>'<label>Choose an option<select id=value>'+arr.map(a=>'<option>'+a+'</option>').join('')+'</select></label>'
+el('controls').innerHTML=[num('Quality (%)',75,100),num('Width (px)',Math.min(img.width,8192),8192),'','',num('Quality (%)',85,100),options(['White','Black','Transparent']),options(['90° clockwise','180°','270° clockwise']),options(['Horizontal','Vertical']),num('Pixels per inch',300,9600)][idx]
+el('run').textContent=idx===8?'Calculate print size':'Preview result';if(idx===8)run()
+}
+el('controls').oninput=clearResult
+el('controls').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')el('run').click()}
+el('pick').onclick=()=>file.click()
+file.onchange=()=>{load(file.files[0]);file.value=''}
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')}
+drop.ondragleave=()=>drop.classList.remove('over')
+drop.ondrop=e=>{e.preventDefault();drop.ondragleave();load(e.dataTransfer.files[0])}
+let loading=0
+function reset(message){
+ loading++
+ if(src)URL.revokeObjectURL(src)
+ src=img=null
+ el('pick').textContent='＋ Choose image'
+ el('info').textContent=message
+ route()
+}
+el('remove').onclick=()=>reset('or drop an image here to get started')
+document.ondragover=document.ondrop=e=>e.preventDefault()
+async function load(f){
+ if(!f)return
+ reset('Reading image…')
+ if(f.size>25000000)return reset('File exceeds 25 MB. Choose a smaller image.')
+ if(!/^image\/(jpeg|png|webp|avif|bmp)$/.test(f.type))return reset('Unsupported format. Try a JPG or PNG.')
+ const token=loading,url=URL.createObjectURL(f),im=new Image()
+ try{
+  await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=url})
+  if(token!==loading)return
+  if(!im.width||!im.height||im.width*im.height>24000000||Math.max(im.width,im.height)>16384)return reset('Image dimensions too large. Choose a smaller image.')
+  await im.decode()
+  if(token!==loading)return
+  src=url;img=im;originalSize=f.size;name=f.name.replace(/\.[^.]+$/,'')
+  el('info').textContent=f.name+' · '+im.width+' × '+im.height+' · '+Math.ceil(f.size/1024)+' KB'
+  el('pick').textContent='Change image'
+  route()
+  ;(idx<0?el('heading'):work).scrollIntoView({block:'center'})
+ }catch{if(token===loading)reset('Cannot read this image. Try another JPG or PNG.')}
+ finally{if(src!==url)URL.revokeObjectURL(url)}
+}
+function run(){
+clearResult();let token=version,input=el('value'),v=Number(input?.value),w=img.width,h=img.height
+if(input&&(!input.reportValidity()||!input.value)){statusText.textContent='Enter a valid value.';return}
+if(idx===8){statusText.textContent=[1,2.54].map((k,i)=>[w,h].map(x=>(x*k/v).toFixed(2)).join(' × ')+(i?' cm':' in')).join(' / ');return}
+let c=document.createElement('canvas'),x=c.getContext('2d'),a=w,b=h,angle=0
+if(idx===1){a=v;b=Math.max(1,Math.round(h*v/w))}
+if(idx===5)a=b=Math.max(w,h)
+if(idx===6){angle=parseInt(input.value);if(angle!==180){a=h;b=w}}
+if(a*b>16000000||Math.max(a,b)>8192){statusText.textContent='Output too large. Resize to a smaller width first.';return}
+c.width=a;c.height=b;el('run').disabled=true
+let type=[0,2].includes(idx)?'jpeg':idx===4?'webp':'png'
+if(type==='jpeg'||idx===5&&input.value!=='Transparent'){x.fillStyle=idx===5?input.value:'white';x.fillRect(0,0,a,b)}
+x.translate(a/2,b/2);x.rotate(angle*Math.PI/180)
+if(idx===7)input.selectedIndex?x.scale(1,-1):x.scale(-1,1)
+if(idx===1){w=a;h=b}
+if(idx===5)x.drawImage(img,Math.floor((a-w)/2)-a/2,Math.floor((b-h)/2)-b/2,w,h)
+else x.drawImage(img,-w/2,-h/2,w,h)
+statusText.textContent='Processing…'
+c.toBlob(blob=>{c.width=c.height=0;if(version!==token)return
+el('run').disabled=false
+if(!blob||blob.type!=='image/'+type){statusText.textContent='Export unavailable in this browser. Try Chrome or a smaller image.';return}
+out=URL.createObjectURL(blob);preview.src=save.href=out;save.download=name+'-'+tools[idx][0]+'.'+(type==='jpeg'?'jpg':type);save.hidden=false;statusText.textContent=a+' × '+b+' · '+Math.ceil(blob.size/1024)+' KB · '+type.toUpperCase()+(idx===0&&blob.size>=originalSize?' · No size savings. Try lower quality.':'')
+},'image/'+type,v/100||.93)
+}
+el('run').onclick=()=>{try{run()}catch{clearResult();statusText.textContent='Could not process this image. Try a smaller file.'}}
+route()
+</script></html>

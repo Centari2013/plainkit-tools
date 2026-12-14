@@ -1,0 +1,101 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:"><link rel="canonical" href="https://centari2013.github.io/plainkit-tools/batch.html"><title>Free batch image resizer and renamer | Plainkit</title><meta name="description" content="Resize up to five images at once, add square padding and save numbered JPG or PNG files in one ZIP. No uploads.">
+<style>
+*{box-sizing:border-box}body{background:#f4f3ff;color:#222143;font:16px/1.55 system-ui;margin:0 auto;padding:5vh 5%;max-width:930px}main{background:white;border-radius:25px;padding:clamp(18px,4vw,40px);box-shadow:0 12px 50px #4033870d}b{color:#5741ce}h1{letter-spacing:-.05em;font-size:clamp(34px,6vw,54px);margin:14px 0 0}p,small{color:#63627a}p{margin:4px 0 24px}fieldset{border:none;margin:0;padding:0}label{display:grid;gap:6px;font-weight:600}input,button,select,a{border:1px solid #dad8ef;padding:12px;border-radius:12px;font:inherit;min-width:0;width:100%;background:white;color:inherit}button,a{display:block;background:#5842da;color:white;font-weight:650;cursor:pointer;text-decoration:none;text-align:center}button:disabled{opacity:.55}#demo{background:#ece9ff;color:#4935be;width:auto;padding:8px 12px}#drop{padding:18px;background:#f9f9ff;border:2px dashed #beb6f7;border-radius:16px}#controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px;margin:22px 0}#log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:150px;overflow:auto}header{display:flex;align-items:center;justify-content:space-between}progress{width:100%;accent-color:#5945d7}img{width:42px;height:42px;object-fit:cover;border-radius:9px;margin-right:6px}summary{cursor:pointer}details{margin-top:20px}[hidden]{display:none}
+</style>
+<header><a href="./index.html" style="width:auto;background:none;border:0;color:#5741ce;padding:0">← Plainkit</a><button id=demo>Try 5 samples</button></header>
+<h1>Batch resize images</h1><p>Resize and rename up to five images free in your browser. Originals stay untouched.</p>
+<main><form id=form><fieldset id=fields>
+<div id=drop><label>Choose or drop up to 5 images<input type=file multiple accept="image/jpeg,image/webp,image/png" id=files></label><small>JPG, PNG or WebP · 25 MB and 24 MP per image · 125 MB total</small><div id=strip></div></div>
+<div id=controls><label>Longest side (px)<input required id=side type=number min=16 max=4000 value=1600></label><label>Layout<select id=layout><option>Fit inside</option><option>Square padding</option></select></label><label>Save as<select id=format><option value=jpeg>JPG</option><option value=png>PNG</option></select></label><label>JPG quality (%)<input required id=quality type=number min=1 max=100 value=85></label><label>File prefix<input id=prefix maxlength=48 placeholder="Use original names"></label><label>Background<input type=color id=color value="#ffffff" style="height:50px"></label></div>
+<button>Process images</button></fieldset></form>
+<progress value=0 max=1 hidden id=progress></progress><div id=log role=status></div><a hidden id=save download="Plainkit-images.zip">Save ZIP</a>
+<details><summary>How to get the best results</summary><p>Fit inside limits the longest side and never enlarges photos. Square padding centers each photo on a canvas of the chosen size. JPG fills transparent areas with the selected color. PNG keeps transparency, including padding. Add a prefix such as “spring” for spring-001.jpg, spring-002.jpg and so on. Without a prefix, each filename starts with its sequence number.</p><small>Use still images. Metadata and animations may be lost. If the ZIP exceeds 200 MB, split your batch or switch to JPG. Use desktop Chrome or Safari.</small></details><p style="margin:18px 0 0"><small>Free for repeated use. Photos stay on your device. Closing this tab clears the queue.</small></p></main>
+<script>
+const $=id=>document.getElementById(id)
+const table=Uint32Array.from({length:256},(_,c)=>{for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);return c})
+function zip(rows){
+ const body=[],dir=[]
+ let offset=0,size=0
+ for(const [name,data] of rows){
+  const n=new TextEncoder().encode(name),h=new Uint8Array(30),v=new DataView(h.buffer)
+  let crc=-1
+  for(const b of data)crc=table[(crc^b)&255]^(crc>>>8)
+  v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,2048,true);v.setUint16(12,33,true);v.setUint32(14,~crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,n.length,true)
+  const d=new Uint8Array(46),w=new DataView(d.buffer)
+  w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);d.set(h.slice(4),6);w.setUint32(42,offset,true)
+  body.push(h,n,data);dir.push(d,n);size+=46+n.length;offset+=30+n.length+data.length
+ }
+ const end=new Uint8Array(22),v=new DataView(end.buffer)
+ v.setUint32(0,0x06054b50,true);v.setUint16(8,rows.length,true);v.setUint16(10,rows.length,true);v.setUint32(12,size,true);v.setUint32(16,offset,true)
+ return new Blob([...body,...dir,end],{type:'application/zip'})
+}
+let queue=[],urls=[],busy=false
+function reset(){
+ if(!$('save').hidden)URL.revokeObjectURL($('save').href)
+ $('save').hidden=true;$('progress').hidden=true;$('log').textContent=queue.length?queue.length+' selected':''
+ $('quality').disabled=$('color').disabled=$('format').value==='png'
+}
+function choose(items){
+ if(busy)return
+ queue=[];urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('strip').replaceChildren();reset()
+ if(items.length>5||items.reduce((n,f)=>n+f.size,0)>125e6){$('log').textContent='Choose up to 5 files totaling 125 MB or less.';return}
+ queue=items
+ for(const f of queue.slice(0,6))if(f.size<=25e6&&/^image\/(jpeg|webp|png)$/.test(f.type)){let im=new Image();im.alt='';im.src=URL.createObjectURL(f);urls.push(im.src);$('strip').append(im)}
+ reset()
+}
+$('files').onchange=e=>choose([...e.target.files])
+$('fields').oninput=reset
+document.ondragover=e=>e.preventDefault()
+document.ondrop=e=>{e.preventDefault();if(!busy){$('files').value='';choose([...e.dataTransfer.files])}}
+const encode=(c,m,q)=>new Promise(r=>c.toBlob(r,m,q))
+async function convert(f){
+ if(f.size>25e6||!/^image\/(jpeg|webp|png)$/.test(f.type))throw Error()
+ const im=new Image(),c=document.createElement('canvas')
+ im.src=URL.createObjectURL(f)
+ try{
+  await im.decode()
+  if(im.width*im.height>24e6)throw Error()
+  const s=+$('side').value,k=Math.min(1,s/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),square=$('layout').selectedIndex
+  c.width=square?s:w;c.height=square?s:h
+  const x=c.getContext('2d')
+  if($('format').value==='jpeg'){x.fillStyle=$('color').value;x.fillRect(0,0,c.width,c.height)}
+  x.drawImage(im,Math.floor((c.width-w)/2),Math.floor((c.height-h)/2),w,h)
+  return new Uint8Array(await (await encode(c,'image/'+$('format').value,$('quality').value/100)).arrayBuffer())
+ }finally{URL.revokeObjectURL(im.src);c.width=c.height=0}
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(busy)return
+ reset()
+ if(!queue.length){$('log').textContent='Choose images first.';return}
+ busy=$('fields').disabled=$('demo').disabled=true
+ let total=0,rows=[],errors=[]
+ const clean=s=>s.trim().replace(/[^\p{L}\p{N}_-]+/gu,'-').slice(0,48)
+ try{
+  $('progress').hidden=false;$('progress').max=queue.length;$('progress').value=0
+  for(const [i,f] of queue.entries()){
+   $('log').textContent='Processing '+(i+1)+' of '+queue.length
+   let bytes
+   try{bytes=await convert(f)}catch{errors.push(f.name);continue}
+   total+=bytes.length
+   if(total>200e6)throw Error()
+   const id=String(i+1).padStart(3,'0'),p=clean($('prefix').value)
+   rows.push([(p?p+'-'+id:id+'-'+clean(f.name.replace(/\.[^.]+$/,'')))+($('format').value==='png'?'.png':'.jpg'),bytes])
+   $('progress').value=i+1
+  }
+  $('progress').value=queue.length
+  if(rows.length){$('save').href=URL.createObjectURL(zip(rows));$('save').hidden=false}
+  $('log').textContent=rows.length+' of '+queue.length+' ready · '+(total/1e6).toFixed(2)+' MB'+(errors.length?'\nSkipped invalid or oversized files: '+errors.join(', '):'')
+ }catch{$('log').textContent='Try a smaller batch or lower JPG quality. Output limit is 200 MB.'}
+ finally{busy=$('fields').disabled=$('demo').disabled=false}
+}
+$('demo').onclick=async()=>{
+ if(busy)return;busy=$('fields').disabled=$('demo').disabled=true;const list=[];try{
+ for(let i=0;i<5;i++){
+  const c=document.createElement('canvas');c.width=1200;c.height=800
+  const x=c.getContext('2d');x.fillStyle=['#ffdfcf','#c7ccff','#ffb995'][i%3];x.fillRect(0,0,1200,800);x.fillStyle='#fff5bb';x.beginPath();x.arc(300+i*100,260,145,0,7);x.fill()
+  for(let j=0;j<3;j++){x.fillStyle=['#ad98df','#6855b4','#302d62'][j];x.beginPath();x.moveTo(0,800);for(let t=0;t<=1200;t++)x.lineTo(t,440+110*j+85*Math.sin(t/230+i+j*2));x.lineTo(1200,800);x.fill()}
+  list.push(new File([await encode(c,'image/png')],'hills-'+i+'.png',{type:'image/png'}))
+ }
+ }finally{busy=$('fields').disabled=$('demo').disabled=false} $('files').value='';choose(list)
+}
+</script></html>
